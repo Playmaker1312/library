@@ -1,662 +1,619 @@
-# 📚 Kurikulum Komprehensif: Roblox Studio
+# 🗺 Roadmap Roblox Studio: Dari Nol Membangun & Mempublikasikan Game
 
-## FASE 1 — FONDASI & ORIENTASI
+## Filosofi Roadmap Ini
 
-### Modul 1: Pengenalan Ekosistem Roblox
-1. [[1. Apa itu Roblox dan Roblox Studio (arsitektur Client-Server)]]
-2. [[2. Instalasi Roblox Studio & pengaturan awal]]
-3. [[3. Mengenal antarmuka (Interface) - Explorer, Properties, Toolbox, Output, Command Bar]]
-4. [[4. Sistem koordinat 3D (X, Y, Z) dalam Roblox]]
-5. [[5. Navigasi kamera di Viewport (WASD, klik kanan, scroll)]]
-6. [[6. Memahami hirarki objek - DataModel → Workspace → Objects]]
-7. [[7. Konsep Instance, Parent, Children, dan Descendants]]
-8. [[8.Cara menyimpan, mempublikasikan, dan mengelola Place & Experience]]
+> **"Game bukan dibayangkan, tapi dibangun part demi part, script demi script."** — Roblox Studio hanya bisa dikuasai dengan tangan kotor: menaruh part, menulis script, menekan Play, dan memperbaiki yang rusak berulang kali.
 
-### Modul 2: Alat Bangun Dasar (Building Primitives)
-9. [[9.Mengenal Part (Block, Sphere, Cylinder, Wedge, Corner Wedge)]]
-10. [[10.Manipulasi Part - Move, Scale, Rotate tool]]
-11. [[11.Snap to Grid & pengaturan increment]]
-12. [[12.Properties dasar Part - Size, Position, Orientation, Color, Material]]
-13. [[13.Anchored, CanCollide, Transparency, Reflectance]]
-14. [[14.Menggunakan Surface types (Smooth, Weld, Glue, Studs, dll.)]]
-15. [[15.Grouping dengan Model dan Folder untuk organisasi]]
-16. [[16.Duplikasi, Copy-Paste, dan teknik building cepat]]
+### Prinsip Desain
 
-### Modul 3: Terrain & Lingkungan
-17. [[17.Terrain Editor - Generate, Paint, Sculpt, Region]]
-18. [[18.Material terrain (Grass, Sand, Rock, Water, Snow, dll.)]]
-19. [[19.Pengaturan Lighting - Ambient, Brightness, ClockTime, GeographicLatitude]]
-20. [[20.Atmosphere effect (Density, Offset, Decay, Glare, Haze)]]
-21. [[21.Sky & Skybox - konfigurasi langit kustom]]
-22. [[22.Post-processing effects - Bloom, Blur, ColorCorrection, DepthOfField, SunRays]]
-23. [[23.Fog dan efek cuaca dasar]]
+- **Satu Skenario, Tuntas**: Membangun game _"Tower Obby"_ (game obstacle course) dari map kosong sampai dipublikasikan online lengkap dengan checkpoint, leaderboard, dan sistem coin.
+- **Praktik, Bukan Teori**: Setiap konsep (part, script, event, UI) langsung dipraktikkan di Studio, bukan sekadar dibaca.
+- **Benang Merah Eksplisit**: Part kosong → dunia game → script yang menghidupkan dunia → sistem data pemain → game online yang bisa dimainkan orang lain.
 
----
+### Prasyarat Sebelum Memulai
 
-## FASE 2 — PEMROGRAMAN LUA (LUAU) DASAR
+text
 
-### Modul 4: Dasar-Dasar Luau
-24. Apa itu Luau (varian Lua milik Roblox)
-25. Script vs LocalScript vs ModuleScript — perbedaan & penempatan
-26. Output window & penggunaan print() untuk debugging
-27. Variabel dan tipe data: string, number, boolean, nil, table
-28. Operator aritmatika (+, -, *, /, ^, %)
-29. Operator perbandingan (==, ~=, >, <, >=, <=)
-30. Operator logika (and, or, not)
-31. Concatenation string (..) dan string.format()
-32. Komentar (-- dan --[[ ]])
+```
+Sebelum roadmap ini, pastikan sudah:
+├── Punya akun Roblox aktif (sudah verifikasi email)
+├── Komputer memenuhi spesifikasi minimum Roblox Studio (Windows 10+/macOS, GPU DirectX 10+)
+├── Roblox Studio ter-install — cek versi via menu Help → About Roblox Studio
+└── (Opsional) paham logika dasar pemrograman — mempercepat Level 3 ke atas
+```
 
-### Modul 5: Kontrol Alur Program
-33. Percabangan: if, elseif, else, then, end
-34. Perulangan: while loop
-35. Perulangan: for loop (numeric & generic)
-36. Perulangan: repeat...until
-37. Break dan continue dalam loop
-38. Nested conditions dan nested loops
-39. Pattern matching & praktik pengendalian alur
+### Spesifikasi Skenario
 
-### Modul 6: Fungsi & Scope
-40. Mendeklarasikan dan memanggil fungsi
-41. Parameter dan return values
-42. Variabel lokal (local) vs global — best practice
-43. Scope (cakupan variabel) dan lifetime
-44. Anonymous functions (fungsi tanpa nama)
-45. Variadic functions (...)
-46. Recursive functions (fungsi rekursif)
-47. Closures — fungsi di dalam fungsi
-
-### Modul 7: Tabel & Struktur Data
-48. Table sebagai Array (indexed table)
-49. Table sebagai Dictionary (key-value pairs)
-50. Nested tables (tabel bersarang)
-51. Iterasi tabel: ipairs() vs pairs()
-52. Table manipulation: insert, remove, sort, find, move
-53. Metatables dan metamethods (\_\_index, \_\_newindex, \_\_tostring, dll.)
-54. Frozen tables dengan table.freeze()
+|Aspek|Keterangan|
+|---|---|
+|Nama Skenario|**Tower Obby** — Game Obstacle Course dari Nol sampai Publish|
+|Deskripsi|Game obby bertingkat dengan sistem checkpoint, leaderboard waktu/stage, coin, dan shop sederhana, dipublikasikan ke Roblox dan bisa dimainkan publik|
+|Yang Dibangun/Dilakukan|Map obby bertingkat → sistem checkpoint & respawn → leaderstats → DataStore → shop GUI → Game Pass & Developer Product → publish game|
+|Alat Pendukung|Roblox Studio (versi terbaru 2024), Roblox Player, akun Roblox (Developer)|
+|Target Akhir|Game obby online di profil Roblox, bisa dimainkan multiplayer, punya checkpoint, leaderboard, dan sistem coin + shop berjalan|
 
 ---
 
-## FASE 3 — ROBLOX API & INTERAKSI OBJEK
+## 📋 Gambaran Besar — Apa yang Akan Dikuasai
 
-### Modul 8: Roblox Instance & Services
-55. Membuat Instance baru lewat script: Instance.new()
-56. Mengakses objek: game.Workspace, game.Players, dll.
-57. FindFirstChild(), WaitForChild(), FindFirstChildOfClass()
-58. GetChildren(), GetDescendants()
-59. Mengenal Services utama:
-    - Workspace
-    - Players
-    - ReplicatedStorage
-    - ServerStorage
-    - ServerScriptService
-    - StarterGui
-    - StarterPack
-    - StarterPlayer (StarterPlayerScripts & StarterCharacterScripts)
-    - Lighting
-    - SoundService
-    - Teams
-60. GetService() — cara mengakses service dengan benar
+text
 
-### Modul 9: Events & Connections
-61. Konsep Event-Driven Programming
-62. Menghubungkan event dengan :Connect()
-63. Event umum Part: Touched, TouchEnded
-64. Event Players: PlayerAdded, PlayerRemoving
-65. Event Character: CharacterAdded, CharacterRemoving
-66. Humanoid events: Died, Running, Jumping, StateChanged
-67. :Once() — koneksi sekali pakai
-68. :Disconnect() — memutus koneksi event
-69. :Wait() — menunggu event terjadi
-70. Custom events: BindableEvent & BindableFunction
-
-### Modul 10: Manipulasi Karakter & Humanoid
-71. Struktur Character Model (Head, Torso, HumanoidRootPart, Humanoid)
-72. Properties Humanoid: Health, MaxHealth, WalkSpeed, JumpPower/JumpHeight
-73. Humanoid:TakeDamage(), Humanoid.Died
-74. Mengubah appearance karakter secara runtime
-75. ForceField dan SpawnLocation
-76. Respawn mechanics & LoadCharacter()
+```
+Level 1: Konsep & Setup — interface Studio, part pertama, workspace
+    ↓
+Level 2: Building & Desain Dunia — part, material, terrain, lighting
+    ↓
+Level 3: Scripting Dasar (Luau) — Script/LocalScript/ModuleScript, logika dasar
+    ↓
+Level 4: Interaksi & Sistem Game — checkpoint, leaderstats, DataStore
+    ↓
+Level 5: UI & Monetisasi — GUI shop, RemoteEvent, Game Pass, Developer Product
+    ↓
+Level 6: Optimasi, Publish & Analytics — performa, publish, update, monitoring
+```
 
 ---
 
-## FASE 4 — SISTEM GAME MENENGAH
+## 🟢 LEVEL 1: Konsep & Setup (Minggu 1-2)
 
-### Modul 11: Fisika & Constraints
-77. BasePart physics: Velocity, AssemblyLinearVelocity, Massless
-78. BodyMovers (legacy): BodyVelocity, BodyForce, BodyPosition, BodyGyro
-79. Constraints modern:
-    - RopeConstraint
-    - SpringConstraint
-    - HingeConstraint
-    - PrismaticConstraint
-    - BallSocketConstraint
-    - WeldConstraint
-    - RigidConstraint
-    - AlignPosition & AlignOrientation
-    - LinearVelocity & AngularVelocity
-    - VectorForce & Torque
-80. Attachments — titik penghubung constraints
-81. Collision Groups & PhysicsService
-82. Raycasting: workspace:Raycast() dan RaycastParams
-83. Shapecasting: Blockcast, Spherecast
-84. Spatial Query: GetPartBoundsInBox, GetPartBoundsInRadius, GetPartsInPart
-
-### Modul 12: Model, Mesh & Asset
-85. Solid Modeling (Union, Negate, Separate, Intersect)
-86. MeshPart — import custom mesh (.fbx, .obj)
-87. SpecialMesh (FileMesh, Head, Torso, dll.)
-88. Texture & Decal pada Part
-89. SurfaceAppearance (PBR texturing: ColorMap, NormalMap, MetalnessMap, RoughnessMap)
-90. Asset Manager & asset ID system
-91. Packages — reusable asset groups
-92. Import 3D model dari Blender/Maya ke Roblox Studio
-
-### Modul 13: Audio & Sound Design
-93. Sound object: properties (SoundId, Volume, Looped, PlaybackSpeed)
-94. Sound:Play(), Sound:Stop(), Sound:Pause(), Sound:Resume()
-95. Sound dalam Part (3D positional audio) vs SoundService (2D global)
-96. SoundGroup untuk mixing
-97. Audio effects: ReverbSoundEffect, EchoSoundEffect, EqualizerSoundEffect, dll.
-98. Memutar musik background & sound effect yang tepat
-99. Asset audio kustom & kebijakan upload
-
-### Modul 14: Animasi
-100. Animation Editor bawaan Roblox Studio
-101. Membuat animasi Humanoid: keyframe, easing, looping
-102. Mempublikasikan & mendapatkan Animation ID
-103. Memutar animasi lewat script: Animator, AnimationTrack
-104. AnimationTrack events: KeyframeReached, Stopped
-105. Priority animasi: Idle, Movement, Action, Core
-106. Blending & weight animasi
-107. Animasi untuk NPC dan objek non-humanoid (AnimationController)
-108. Inverse Kinematics (IK) dasar
+> **Tema**: _Mengenal Roblox Studio sebagai mesin pembuat dunia_  
+> **Benang Merah**: Instal Studio → kenali interface → taruh part pertama → ini adalah "Hello World"-nya game development  
+> **Output**: Workspace kosong dengan beberapa part & model dasar tersusun rapi  
+> **Praktik Nyata**: Membuat platform dasar "lantai awal" game obby  
+> **Perintah Kunci**: `Insert Part`, `Group`, `F (Focus)`, `Ctrl+Shift+F (Freeze)`
 
 ---
 
-## FASE 5 — NETWORKING & ARSITEKTUR CLIENT-SERVER
+### A. Mengenal Roblox Studio
 
-### Modul 15: Model Client-Server
-109. Memahami paradigma Client vs Server di Roblox
-110. Apa yang di-replicate dan apa yang tidak
-111. Filtering Enabled — mengapa server adalah otoritas
-112. Penempatan script yang benar:
-     - Server: ServerScriptService, ServerStorage
-     - Client: StarterPlayerScripts, StarterCharacterScripts, StarterGui
-     - Shared: ReplicatedStorage
-113. RunContext sebagai alternatif modern (Server, Client, Legacy)
+> 💡 **Mengapa dimulai di sini?** Sebelum membangun apa pun, harus kenal dulu "kanvas"-nya — interface dan ekosistem Roblox.
 
-### Modul 16: Remote Communication
-114. RemoteEvent — komunikasi satu arah
-     - Client → Server: FireServer / OnServerEvent
-     - Server → Client: FireClient / OnClientEvent
-     - Server → All Clients: FireAllClients
-115. RemoteFunction — komunikasi dua arah (request-response)
-     - InvokeServer / OnServerInvoke
-     - InvokeClient / OnClientInvoke (dan mengapa harus dihindari)
-116. UnreliableRemoteEvent — untuk data frekuensi tinggi
-117. Validasi data di server (jangan pernah percaya client)
-118. Rate limiting dan anti-exploit pada RemoteEvent
-119. Best practice: organisasi & penamaan remote
+1. `[[1. Apa itu Roblox Studio & Ekosistem Roblox]]`
+    
+    - Roblox Studio = IDE visual untuk membuat game di platform Roblox; dibedakan dari Roblox Player (untuk main)
+    - **Cheatsheet**: Studio = buat game; Player = main game; Roblox.com = marketplace & profil
+    - **Error umum**: Bingung install Player vs Studio → solusi: Studio diunduh dari create.roblox.com
+    - _Langkah konkret_: Buka create.roblox.com, buat "Experience" baru dari template kosong (Baseplate)
+2. `[[2. Instalasi & Login Roblox Studio]]`
+    
+    - Download, install, login dengan akun Roblox
+    - **Cheatsheet**: Help → About Roblox Studio → cek versi
+    - **Error umum**: Studio tidak bisa dibuka setelah update Windows → solusi: reinstall via roblox.com/download
+    - _Langkah konkret_: Buka Studio, pilih template "Baseplate", klik Create
+3. `[[3. Mengenal Interface Studio (Explorer, Properties, Toolbox, Viewport)]]`
+    
+    - Explorer = struktur objek game; Properties = atribut objek terpilih; Toolbox = asset gratis; Viewport = area 3D
+    - **Cheatsheet**: `View` tab → aktifkan Explorer & Properties jika hilang
+    - **Error umum**: Panel Explorer/Properties hilang → solusi: tab View → centang ulang
+    - _Langkah konkret_: Klik Baseplate di Explorer, lihat propertinya di Properties panel
 
-### Modul 17: Data Persistence (Menyimpan Data Pemain)
-120. DataStoreService — konsep dasar
-121. GetDataStore(), GetAsync(), SetAsync(), UpdateAsync()
-122. Handling pertama kali pemain bergabung (data default)
-123. Session locking & race condition awareness
-124. OrderedDataStore untuk leaderboard
-125. DataStore budget & throttling limits
-126. Retry logic dan error handling (pcall / xpcall)
-127. Pola desain: Data caching selama session
-128. ProfileService / DataStore2 (library komunitas populer)
-129. MemoryStoreService: SortedMap & Queue untuk data sementara
+### B. Workspace & Objek Pertama
 
----
-
-## FASE 6 — USER INTERFACE (GUI)
-
-### Modul 18: Dasar-Dasar GUI
-130. ScreenGui, SurfaceGui, BillboardGui — perbedaan & penggunaan
-131. Frame, TextLabel, TextButton, ImageLabel, ImageButton
-132. TextBox (input teks)
-133. Sistem posisi & ukuran: UDim2 (Scale vs Offset)
-134. AnchorPoint untuk alignment
-135. Properti tampilan: BackgroundColor3, TextColor3, Font, TextSize, BorderSizePixel
-136. ZIndex & LayoutOrder
-137. Visible, Active, Interactable
-
-### Modul 19: Layout & Responsivitas
-138. UIListLayout, UIGridLayout, UITableLayout, UIPageLayout
-139. UIPadding, UIScale, UIAspectRatioConstraint, UISizeConstraint
-140. UICorner (rounded corners) & UIStroke (border/outline)
-141. UIGradient (warna gradien)
-142. ScrollingFrame untuk konten panjang
-143. Desain responsif: Scale-based design vs Offset
-144. Adaptasi untuk mobile, tablet, PC, console, VR
-145. UIFlexItem dan AutomaticSize untuk layout fleksibel
-
-### Modul 20: GUI Scripting & Interaktivitas
-146. Mengakses GUI dari LocalScript
-147. Button events: MouseButton1Click, MouseButton1Down, MouseEnter, MouseLeave
-148. Input teks: TextBox.FocusLost, TextBox.Focused
-149. TweenService untuk animasi GUI (posisi, ukuran, transparansi, warna)
-150. Membuat menu utama, HUD, inventory UI, dialog system
-151. Proximity Prompt sebagai alternatif interaksi dunia
-152. Context Action Service & UserInputService untuk GUI kontekstual
+4. `[[4. Part — Objek Dasar Dunia Roblox]]`
+    
+    - Part = blok bangunan dasar (kubus, bola, wedge, dsb.)
+    - **Cheatsheet**: `Home → Part` → insert; drag handle untuk resize
+    - **Error umum**: Part tembus lantai saat Play → solusi: pastikan `Anchored = true` untuk objek statis
+    - _Langkah konkret_: Insert 5 part berbeda ukuran sebagai "lantai bertingkat"
+5. `[[5. Model & Grouping]]`
+    
+    - Mengelompokkan beberapa part jadi satu Model agar mudah dikelola
+    - **Cheatsheet**: Select multiple (Ctrl+klik) → Ctrl+G untuk Group
+    - **Error umum**: Model bergerak aneh saat di-rotate → solusi: pastikan PrimaryPart sudah diset
+    - _Langkah konkret_: Group 5 part lantai jadi Model bernama "Stage1"
+6. `[[6. Navigasi Viewport & Camera Control]]`
+    
+    - Navigasi 3D: pan, zoom, rotate, focus ke objek
+    - **Cheatsheet**: `F` → focus ke objek terpilih; Scroll → zoom; Klik kanan+drag → rotate camera
+    - **Error umum**: Kamera "tersesat" jauh dari map → solusi: select objek di Explorer lalu tekan `F`
+    - _Langkah konkret_: Latihan navigasi sampai lancar berpindah antar bagian map
 
 ---
 
-## FASE 7 — SISTEM GAME LANJUTAN
+### 🏗 Checkpoint Level 1
 
-### Modul 21: Input & Controls
-153. UserInputService: InputBegan, InputEnded, InputChanged
-154. Deteksi perangkat: Keyboard, Mouse, Touch, Gamepad
-155. ContextActionService: BindAction, UnbindAction
-156. Mobile controls: virtual thumbstick, touch buttons
-157. Gamepad support & button mapping
-158. Mouse: GetMouseLocation, mouse icon kustom
-159. Drag & drop mechanics
+✅ Checklist sebelum lanjut ke Level 2:
 
-### Modul 22: Kamera
-160. Workspace.CurrentCamera — referensi utama
-161. CameraType: Custom, Scriptable, Follow, Attach, Watch, Track
-162. CFrame kamera — mengontrol posisi & arah pandang
-163. Cutscene dengan TweenService + Scriptable camera
-164. Camera shake effect
-165. First-person, third-person, top-down, isometric camera
-166. ViewportFrame — render 3D dalam GUI
+text
 
-### Modul 23: CFrame & Matematika 3D
-167. Apa itu CFrame (Coordinate Frame) — posisi + rotasi
-168. CFrame.new(), CFrame.lookAt(), CFrame.Angles()
-169. CFrame arithmetic: perkalian, invers
-170. Relative positioning dengan CFrame
-171. Lerp (Linear Interpolation) untuk pergerakan halus
-172. Vector3: operasi vektor (magnitude, unit, dot, cross)
-173. Konversi antara orientasi Euler & CFrame
-174. Aplikasi: door system, turret aiming, orbit camera
+```
+PEMAHAMAN:
+├── Bisa jelaskan beda Roblox Studio vs Roblox Player
+└── Bisa jelaskan fungsi Explorer, Properties, Toolbox, Viewport
 
-### Modul 24: Tweening & Efek Visual
-175. TweenService:Create() — TweenInfo & properti target
-176. EasingStyle & EasingDirection
-177. Tween chaining dan sequencing
-178. Beam, Trail — efek garis visual
-179. ParticleEmitter — sistem partikel
-180. Fire, Smoke, Sparkles (efek legacy)
-181. Highlight — object outline effect
-182. Membuat efek: ledakan, sihir, healing, teleportasi
+PRAKTIK:
+├── Berhasil install & login Studio
+├── Berhasil membuat & mengelompokkan part jadi Model
+└── Lancar bernavigasi di Viewport (zoom, rotate, focus)
 
-### Modul 25: Pathfinding & AI (NPC)
-183. PathfindingService:CreatePath()
-184. Path:ComputeAsync() dan GetWaypoints()
-185. Navigasi NPC mengikuti waypoint
-186. PathfindingModifier & PathfindingLink
-187. State machine sederhana untuk perilaku NPC
-188. NPC yang mengejar, berpatroli, menghindari rintangan
-189. NPC combat AI dasar
-190. Crowd management & spawning system
+TROUBLESHOOTING:
+├── Bisa mengatasi part yang "jatuh tembus" (Anchored)
+└── Bisa mengatasi panel UI yang hilang
+```
 
 ---
 
-## FASE 8 — DESIGN PATTERNS & ARSITEKTUR KODE
+## 🟢 LEVEL 2: Building & Desain Dunia (Minggu 3-4)
 
-### Modul 26: Modular Programming
-191. ModuleScript — kenapa dan bagaimana menggunakannya
-192. require() — memuat dan menggunakan module
-193. Membuat module: WeaponModule, DataModule, UtilityModule
-194. Arsitektur: memisahkan logic ke module terpisah
-195. Shared modules di ReplicatedStorage (dipakai client & server)
-196. Singleton pattern untuk services/manager
-197. Observer pattern dengan custom events
-198. State machine pattern untuk game state management
-
-### Modul 27: Object-Oriented Programming (OOP) di Luau
-199. Konsep OOP: class, object, method
-200. Membuat "class" dengan table + metatable
-201. Constructor pattern (:new() atau .new())
-202. Method dengan self dan titik dua (:)
-203. Inheritance (pewarisan) dengan \_\_index chaining
-204. Encapsulation — public vs private convention
-205. Practical OOP: class Enemy, Weapon, Item, Vehicle
-206. Typed Luau: type annotations untuk OOP
-
-### Modul 28: Typed Luau & Code Quality
-207. Type annotations: variabel, parameter, return
-208. Primitive types & custom type definitions
-209. Union types, intersection types, optional types
-210. Type inference & type checking (strict mode)
-211. Generic types / type parameters
-212. Komentar dokumentasi & style guide Roblox Lua
-213. Linting & static analysis
+> **Tema**: _Membangun map obby yang terlihat seperti game sungguhan_  
+> **Benang Merah**: Part polos → diberi material & warna → ditambah terrain & lighting → map terasa hidup  
+> **Output**: Map obby 5-10 stage dengan terrain, lighting, dan dekorasi dasar  
+> **Praktik Nyata**: Membangun seluruh jalur obby dari start sampai finish  
+> **Perintah Kunci**: `Union`, `Negate`, `Terrain Editor`, `Material`
 
 ---
 
-## FASE 9 — FITUR MULTIPLAYER & SOSIAL
+### A. Building Tools
 
-### Modul 29: Multiplayer Systems
-214. Leaderboard / leaderstats (IntValue, NumberValue di Player)
-215. Teams & team-based mechanics
-216. Player list & informasi pemain
-217. Multiplayer game loop: round system, voting, lobby
-218. Menangani player join mid-game
-219. Private server (VIP server) API
-220. Teleporting antar Place: TeleportService
-221. MessagingService — komunikasi antar server
-222. Cross-server leaderboard dengan OrderedDataStore
+> 💡 **Mengapa dimulai di sini?** Sebelum scripting, dunia fisiknya harus selesai dulu — tidak ada yang bisa dimainkan tanpa map.
 
-### Modul 30: Chat & Komunikasi Sosial
-223. TextChatService (sistem chat modern)
-224. TextChannel, TextChatCommand kustom
-225. Chat filtering (otomatis oleh Roblox) & compliance
-226. Custom chat UI
-227. Bubble chat configuration
-228. System messages & notifikasi dalam chat
+7. `[[7. Move, Scale, Rotate Tool]]`
+    
+    - Tiga tool dasar manipulasi objek
+    - **Cheatsheet**: `R` → Rotate; `T` → Move; `Ctrl+R` toggle local/global axis
+    - **Error umum**: Objek miring tak sengaja → solusi: klik kanan → Reset posisi/rotasi di Properties (CFrame)
+    - _Langkah konkret_: Susun 10 part sebagai jalur obby melingkar
+8. `[[8. Material & Color (Properties)]]`
+    
+    - Properti `Material` dan `Color`/`BrickColor` mengubah tampilan permukaan
+    - **Cheatsheet**: Properties → Material (dropdown); Color3 untuk warna custom
+    - **Error umum**: Warna tidak berubah → solusi: pastikan edit di `Color`, bukan `BrickColor` yang overlap
+    - _Langkah konkret_: Beri setiap stage material & warna berbeda sebagai penanda level
+9. `[[9. Union, Negate, Mesh Part (CSG Dasar)]]`
+    
+    - Menggabungkan (Union) atau melubangi (Negate) part untuk bentuk kompleks
+    - **Cheatsheet**: Select 2+ part → Model tab → Union/Negate
+    - **Error umum**: Union gagal/error "too complex" → solusi: sederhanakan jumlah part sebelum union
+    - _Langkah konkret_: Buat 1 obstacle unik dengan Union (misal: gerbang berlubang)
 
----
+### B. Terrain & Environment
 
-## FASE 10 — MONETISASI & EKONOMI GAME
+10. `[[10. Terrain Editor (Generate, Sculpt)]]`
+    
+    - Membuat medan alami (bukit, air, pasir) dengan tool Terrain
+    - **Cheatsheet**: Home → Terrain Editor → Generate/Sculpt/Paint/Erode
+    - **Error umum**: Terrain lag berat → solusi: kecilkan brush size, hindari generate area raksasa
+    - _Langkah konkret_: Tambahkan background terrain (gunung/air) di sekitar map obby
+11. `[[11. Lighting & Atmosphere]]`
+    
+    - Mengatur pencahayaan global via `Lighting` service
+    - **Cheatsheet**: Explorer → Lighting → atur `Brightness`, `ClockTime`, `Atmosphere`
+    - **Error umum**: Map terlalu gelap/terang → solusi: sesuaikan `Brightness` & `ClockTime`
+    - _Langkah konkret_: Set waktu jadi sore hari & tambah efek Atmosphere ringan
+12. `[[12. Decal, Texture, SpecialMesh]]`
+    
+    - Menambahkan gambar/tekstur pada permukaan part
+    - **Cheatsheet**: Insert → Decal → set `Texture` dengan asset ID
+    - **Error umum**: Decal tidak muncul → solusi: pastikan ID gambar valid & sudah di-approve Roblox
+    - _Langkah konkret_: Tambahkan papan nama "START" dan "FINISH" dengan Decal
 
-### Modul 31: Monetisasi
-229. Developer Products (pembelian berulang): ProcessReceipt
-230. Game Passes (pembelian sekali): UserOwnsGamePassAsync
-231. Merancang monetisasi yang etis & efektif
-232. MarketplaceService — API utama monetisasi
-233. Subscription (Subscriptions API) — langganan berkala
-234. Premium membership detection (Player.MembershipType)
-235. Engagement-based payouts (premium playtime)
+### C. Toolbox & Asset
 
-### Modul 32: Ekonomi & Inventory In-Game
-236. Merancang currency system (single vs dual currency)
-237. Inventory system: menyimpan item pemain
-238. Shop / Store UI & logic pembelian
-239. Trading system antar pemain
-240. Loot table / gacha / reward system
-241. Economy balancing — inflasi, sink & faucet
-
----
-
-## FASE 11 — GENRE-SPECIFIC SYSTEMS
-
-### Modul 33: Obby / Platformer
-242. Checkpoint system & stage tracking
-243. Kill bricks, moving platforms, timed obstacles
-244. Difficulty progression design
-245. Skip stage (monetisasi)
-246. Timer & speedrun leaderboard
-
-### Modul 34: Tycoon
-247. Tycoon plot assignment per pemain
-248. Dropper → Conveyor → Collector loop
-249. Upgrade system & rebirth mechanics
-250. Auto-save tycoon progress
-251. Button-based unlock system
-
-### Modul 35: Combat / RPG
-252. Melee combat system (hitbox, combo, cooldown)
-253. Ranged combat (projectile, hitscan, bullet drop)
-254. Health bar, damage numbers, status effects
-255. Skill / ability system dengan cooldown
-256. Level & XP progression system
-257. Quest / mission system
-258. Equipment & stat system
-259. Loot drop & rarity system
-
-### Modul 36: Simulator
-260. Core loop: klik/aksi → currency → upgrade → area baru
-261. Pet system (hatching, evolving, equipping)
-262. Rebirth / prestige mechanics
-263. Zone unlocking & progression gating
-264. Auto-farming mechanics & multipliers
-
-### Modul 37: Horror
-265. Atmosfer: lighting gelap, fog, ambient sound
-266. Jump scare mechanics & timing
-267. Monster AI: patrol, chase, line of sight
-268. Inventory puzzle (collect keys, solve clues)
-269. Cinematic scripting & cutscene
+13. `[[13. Toolbox — Model & Asset Bawaan/Komunitas]]`
+    
+    - Mengambil asset gratis dari marketplace Roblox
+    - **Cheatsheet**: View → Toolbox → cari model → drag ke Viewport
+    - **Error umum**: Model dari Toolbox berisi script berbahaya → solusi: cek Explorer isi model sebelum pakai, hapus script mencurigakan
+    - _Langkah konkret_: Ambil 1 model dekorasi (pohon/batu) dari Toolbox
+14. `[[14. Mengorganisir Explorer (Folder, Naming Convention)]]`
+    
+    - Menjaga struktur project tetap rapi dengan Folder dan penamaan konsisten
+    - **Cheatsheet**: Insert → Folder; rename dengan `F2`
+    - **Error umum**: Explorer berantakan, sulit cari objek → solusi: kelompokkan per Folder (Stages, Decor, Scripts)
+    - _Langkah konkret_: Buat Folder "Stages" berisi semua Model Stage1-Stage5
 
 ---
 
-## FASE 12 — OPTIMISASI & PERFORMA
+### 🏗 Checkpoint Level 2
 
-### Modul 38: Profiling & Debugging
-270. Developer Console (F9) — log, memory, network
-271. MicroProfiler — menganalisa frame time
-272. Script Performance panel
-273. Breakpoints & Watch di debugger bawaan
-274. Network tab: monitoring data yang dikirim
-275. Memory usage analysis & leak detection
+✅ Checklist sebelum lanjut ke Level 3:
 
-### Modul 39: Optimisasi Performa
-276. Reducing Part count: menggunakan Union & MeshPart
-277. Streaming Enabled — loading bertahap dunia besar
-278. Level of Detail (LOD) & RenderFidelity
-279. Culling & draw distance management
-280. Optimisasi script: menghindari wait() spam, infinite loops
-281. Event-based vs polling — kapan menggunakan masing-masing
-282. Object pooling (reuse object, hindari Instance.new berulang)
-283. Debounce pattern untuk event handling
-284. Bulk operations vs individual operations
-285. Mengoptimalkan RemoteEvent traffic (batching, compression)
-286. Texture & mesh optimization (polygon count, texture size)
+text
+
+```
+PEMAHAMAN:
+├── Bisa jelaskan beda Union vs Negate
+└── Bisa jelaskan fungsi service Lighting & Terrain
+
+PRAKTIK:
+├── Map obby 5-10 stage selesai dibangun & dirapikan di Explorer
+├── Terrain & lighting dasar sudah diterapkan
+└── Minimal 1 obstacle hasil Union/Negate ada di map
+
+TROUBLESHOOTING:
+├── Bisa mengatasi lag akibat terrain berlebihan
+└── Bisa mengatasi asset Toolbox yang mengandung script tak dikenal
+```
 
 ---
 
-## FASE 13 — KEAMANAN & ANTI-EXPLOIT
+## 🟢 LEVEL 3: Scripting Dasar (Luau) (Minggu 5-7)
 
-### Modul 40: Security Best Practices
-287. Prinsip: "Never trust the client"
-288. Server-side validation untuk semua aksi penting
-289. Sanitasi input dari RemoteEvent / RemoteFunction
-290. Deteksi speed hack, teleport hack, item duplication
-291. Rate limiting pada remote calls
-292. Mengamankan DataStore dari data corruption
-293. Obfuscation limitation — mengapa bukan solusi
-294. Common exploit vectors & cara pencegahannya
+> **Tema**: _Menghidupkan dunia statis dengan logika Luau_  
+> **Benang Merah**: Part diam → diberi script → part bisa bergerak, bereaksi, berubah  
+> **Output**: Beberapa part interaktif (platform bergerak, pintu, trap sederhana)  
+> **Praktik Nyata**: Membuat obstacle bergerak menggunakan script  
+> **Perintah Kunci**: `print()`, `wait()`/`task.wait()`, `.Touched`, `:FindFirstChild()`
 
 ---
 
-## FASE 14 — KOLABORASI & WORKFLOW PROFESIONAL
+### A. Pengenalan Scripting
 
-### Modul 41: Collaborative Development
-295. Team Create — real-time collaboration
-296. Group game management & permissions
-297. Roblox Studio Drafts system
-298. Version history & rollback
-299. Git workflow untuk ModuleScript (eksternal)
-300. Rojo — syncing external editor (VS Code) dengan Roblox Studio
-301. Selene (linter), StyLua (formatter), Wally (package manager)
+> 💡 **Mengapa dimulai di sini?** Setelah dunia fisik jadi, game butuh "otak" — Luau adalah bahasa yang menghidupkannya.
 
-### Modul 42: Plugin Development
-302. Membuat Plugin Roblox Studio sendiri
-303. Toolbar, Button, Widget, DockWidget
-304. Plugin API: ChangeHistoryService, Selection, dll.
-305. Plugin GUI (DockWidgetPluginGui)
-306. Mempublikasikan & mendistribusikan plugin
-307. Menggunakan plugin komunitas populer (F3X, Tag Editor, dll.)
+15. `[[15. Apa itu Luau & Script Editor]]`
+    
+    - Luau = dialek Lua milik Roblox; Script Editor = tempat menulis kode
+    - **Cheatsheet**: Insert Script lewat klik kanan objek → Insert Object → Script
+    - **Error umum**: Script tidak jalan → solusi: cek lokasi script (harus di ServerScriptService/objek yang tepat)
+    - _Langkah konkret_: Buat Script pertama berisi `print("Halo Obby!")`
+16. `[[16. Script vs LocalScript vs ModuleScript]]`
+    
+    - Script = jalan di server; LocalScript = jalan di client; ModuleScript = kode yang bisa dipakai bersama
+    - **Cheatsheet**: Script → ServerScriptService; LocalScript → StarterPlayerScripts/GUI; ModuleScript → ReplicatedStorage
+    - **Error umum**: LocalScript diletakkan di ServerScriptService → tidak jalan → solusi: pindahkan ke StarterPlayerScripts
+    - _Langkah konkret_: Buat 1 Script dan 1 LocalScript, bandingkan output di Output panel
+17. `[[17. Variabel, Tipe Data, Operator Dasar Luau]]`
+    
+    - `local`, string, number, boolean, table; operator aritmatika & logika
+    - **Cheatsheet**: `local nama = "obby"`, `..` untuk concat string
+    - **Error umum**: Lupa `local` → variabel jadi global, berisiko bug → solusi: selalu deklarasi `local`
+    - _Langkah konkret_: Buat variabel skor awal pemain `local score = 0`
 
-### Modul 43: Testing & Quality Assurance
-308. Playtesting: Play, Play Here, Run
-309. Local server testing (simulasi multiplayer)
-310. Device Emulator — test tampilan mobile/tablet
-311. TestService & automated testing
-312. Iterative testing workflow
-313. Beta testing dengan akses terbatas
+### B. Dasar Logika & Struktur
 
----
+18. `[[18. If-Else, Loop (for, while) di Luau]]`
+    
+    - Struktur kontrol dasar
+    - **Cheatsheet**: `if ... then ... else ... end`; `for i=1,10 do ... end`
+    - **Error umum**: Lupa `end` → error syntax → solusi: selalu pasangkan `end` di setiap blok
+    - _Langkah konkret_: Buat loop yang mengubah warna part setiap 1 detik
+19. `[[19. Function & Scope]]`
+    
+    - Mendefinisikan fungsi untuk kode yang bisa dipakai ulang
+    - **Cheatsheet**: `local function namaFungsi(param) ... end`
+    - **Error umum**: Memanggil fungsi sebelum didefinisikan → solusi: definisikan function di atas pemanggilan
+    - _Langkah konkret_: Buat function `resetStage()` untuk reset posisi obstacle
+20. `[[20. Referensi Objek — game, workspace, FindFirstChild, WaitForChild]]`
+    
+    - Cara script "menunjuk" ke objek lain di game
+    - **Cheatsheet**: `workspace.Stage1`, `:WaitForChild("Part")`, `:FindFirstChild("Part")`
+    - **Error umum**: `attempt to index nil` → solusi: gunakan `WaitForChild` untuk objek yang mungkin belum ter-load
+    - _Langkah konkret_: Script mengambil referensi ke semua Stage via `workspace.Stages`
 
-## FASE 15 — PUBLISHING & GROWTH
+### C. Properti via Script
 
-### Modul 44: Persiapan Rilis
-314. Game icon, thumbnail, & trailer yang menarik
-315. Deskripsi game yang efektif
-316. Game settings: genre, perangkat target, max players
-317. Social links & group setup
-318. Age guideline & content rating (Experience Guidelines)
-319. Compliance dengan Roblox Community Standards & ToS
-
-### Modul 45: Analytics & Growth
-320. Roblox Analytics Dashboard (Creator Hub)
-321. Metrik kunci: DAU, retention (D1/D7/D30), session time
-322. Revenue analytics & conversion funnel
-323. Sponsored Experiences (iklan berbayar Roblox)
-324. Strategi update & content cadence
-325. Community building: Discord, sosial media, Roblox group
-326. A/B testing sederhana untuk fitur baru
-327. LiveOps: seasonal event, limited items, codes system
-
----
-
-## 🗺️ PETA ALUR BELAJAR (RINGKASAN)
-
-
----
-
-## 💡 TIPS BELAJAR EFEKTIF
-
-### Pendekatan Project-Based Learning
-- **Setelah Modul 3**: Buat pulau sederhana dengan terrain & lighting
-- **Setelah Modul 7**: Buat kalkulator sederhana dengan script
-- **Setelah Modul 10**: Buat obby dengan checkpoint system
-- **Setelah Modul 14**: Buat karakter dengan animasi kustom
-- **Setelah Modul 20**: Buat game dengan menu lengkap & HUD
-- **Setelah Modul 25**: Buat game dengan NPC AI
-- **Setelah Modul 32**: Buat game dengan ekonomi & shop
-- **Setelah Modul 37**: Buat game lengkap bergenre tertentu
-- **Setelah Modul 45**: Publikasikan game pertama Anda!
-
-### Sumber Belajar Tambahan
-- **Dokumentasi Resmi**: [create.roblox.com](https://create.roblox.com)
-- **DevForum**: Forum diskusi developer Roblox
-- **YouTube**: Hidden Developers, AlvinBlox, TheDevKing
-- **Practice**: Analisis game populer di Roblox, pelajari mekanismenya
-
-### Prinsip Pembelajaran
-1. ✅ **Praktik langsung** lebih penting dari hanya membaca
-2. ✅ **Buat project kecil** setelah setiap modul
-3. ✅ **Debugging adalah bagian dari belajar** — jangan frustrasi
-4. ✅ **Bergabung dengan komunitas** untuk bertanya & berbagi
-5. ✅ **Konsistensi** lebih baik daripada intensitas sesekali
+21. `[[21. Mengubah Properti Part via Script (CFrame, Position, Transparency)]]`
+    
+    - Menggerakkan dan mengubah tampilan part lewat kode
+    - **Cheatsheet**: `part.Position = Vector3.new(x,y,z)`, `part.CFrame = part.CFrame * CFrame.new(0,5,0)`
+    - **Error umum**: Platform "menembus" part lain saat digerakkan → solusi: gunakan CFrame bertahap dengan `task.wait()`
+    - _Langkah konkret_: Buat 1 platform bolak-balik otomatis (moving platform)
+22. `[[22. Event Dasar (Touched, MouseClick via ClickDetector)]]`
+    
+    - Merespons interaksi pemain
+    - **Cheatsheet**: `part.Touched:Connect(function(hit) ... end)`; ClickDetector untuk klik
+    - **Error umum**: Event terpicu berkali-kali tak terkendali → solusi: akan dibahas debounce di Level 4
+    - _Langkah konkret_: Buat trap sederhana — part yang membuat karakter jatuh saat disentuh
 
 ---
 
-## 📊 ESTIMASI WAKTU BELAJAR
+### 🏗 Checkpoint Level 3
 
-| Fase | Durasi Estimasi | Level |
-|------|----------------|-------|
-| Fase 1-3 | 2-3 minggu | Pemula |
-| Fase 4-6 | 4-6 minggu | Menengah Awal |
-| Fase 7-8 | 6-8 minggu | Menengah Lanjut |
-| Fase 9-11 | 8-12 minggu | Lanjutan |
-| Fase 12-15 | 4-6 minggu | Profesional |
-| **TOTAL** | **6-9 bulan** | Pemula → Pro |
+✅ Checklist sebelum lanjut ke Level 4:
 
-*Catatan: Waktu belajar sangat bergantung pada dedikasi, pengalaman programming sebelumnya, dan waktu praktik harian (2-4 jam/hari direkomendasikan)*
+text
 
----
+```
+PEMAHAMAN:
+├── Bisa jelaskan beda Script, LocalScript, ModuleScript
+└── Bisa jelaskan kapan pakai FindFirstChild vs WaitForChild
 
-## 🎯 MILESTONE KOMPETENSI
+PRAKTIK:
+├── Berhasil membuat platform bergerak dengan script
+├── Berhasil membuat event Touched yang berfungsi
+└── Bisa membaca & memperbaiki error dari Output panel
 
-### 🥉 LEVEL BEGINNER (Fase 1-3)
-- ✓ Dapat membuat bangunan 3D sederhana
-- ✓ Memahami interface Roblox Studio
-- ✓ Dapat mengatur lighting & environment
-
-### 🥈 LEVEL INTERMEDIATE (Fase 4-8)
-- ✓ Dapat membuat script Luau untuk game logic
-- ✓ Memahami sistem event & networking
-- ✓ Dapat membuat GUI interaktif
-- ✓ Dapat mengimplementasikan sistem save data
-
-### 🥇 LEVEL ADVANCED (Fase 9-13)
-- ✓ Dapat membuat game multiplayer lengkap
-- ✓ Memahami OOP & arsitektur kode yang baik
-- ✓ Dapat mengimplementasikan monetisasi
-- ✓ Dapat mengoptimalkan performa game
-
-### 💎 LEVEL PROFESSIONAL (Fase 14-15)
-- ✓ Dapat bekerja dalam tim dengan version control
-- ✓ Dapat mempublikasikan & memasarkan game
-- ✓ Memahami analytics & growth strategies
-- ✓ Siap untuk karir sebagai Roblox Developer
+TROUBLESHOOTING:
+├── Bisa mengatasi error "attempt to index nil"
+└── Bisa mengatasi script yang salah ditempatkan (Script vs LocalScript)
+```
 
 ---
 
-## 📝 CHECKLIST PERPUSTAKAAN DIGITAL
+## 🟢 LEVEL 4: Interaksi & Sistem Game (Minggu 8-10)
 
-Gunakan checklist ini untuk melacak progress belajar Anda:
+> **Tema**: _Membangun sistem inti game: checkpoint, leaderboard, dan data pemain_  
+> **Benang Merah**: Pemain menyentuh checkpoint → progress tersimpan → leaderboard terupdate → data persisten antar sesi  
+> **Output**: Sistem checkpoint lengkap + leaderstats + DataStore berfungsi  
+> **Praktik Nyata**: Implementasi sistem checkpoint & penyimpanan stage pemain  
+> **Perintah Kunci**: `leaderstats`, `DataStoreService`, `pcall`, `debounce`
 
-```markdown
-### Fase 1 — Fondasi & Orientasi
-- [ ] Modul 1: Pengenalan Ekosistem Roblox (1-8)
-- [ ] Modul 2: Alat Bangun Dasar (9-16)
-- [ ] Modul 3: Terrain & Lingkungan (17-23)
+---
 
-### Fase 2 — Pemrograman Luau Dasar
-- [ ] Modul 4: Dasar-Dasar Luau (24-32)
-- [ ] Modul 5: Kontrol Alur Program (33-39)
-- [ ] Modul 6: Fungsi & Scope (40-47)
-- [ ] Modul 7: Tabel & Struktur Data (48-54)
+### A. Interaksi Pemain
 
-### Fase 3 — Roblox API & Interaksi Objek
-- [ ] Modul 8: Roblox Instance & Services (55-60)
-- [ ] Modul 9: Events & Connections (61-70)
-- [ ] Modul 10: Manipulasi Karakter & Humanoid (71-76)
+> 💡 **Mengapa dimulai di sini?** Map dan script dasar sudah ada; sekarang game butuh "aturan main" yang melibatkan pemain sungguhan.
 
-### Fase 4 — Sistem Game Menengah
-- [ ] Modul 11: Fisika & Constraints (77-84)
-- [ ] Modul 12: Model, Mesh & Asset (85-92)
-- [ ] Modul 13: Audio & Sound Design (93-99)
-- [ ] Modul 14: Animasi (100-108)
+23. `[[23. Player & Character — game.Players, LocalPlayer, Humanoid]]`
+    
+    - Mengakses data pemain yang sedang bermain
+    - **Cheatsheet**: `game.Players.PlayerAdded`, `player.Character`, `humanoid.Health`
+    - **Error umum**: Script jalan sebelum Character spawn → solusi: gunakan `CharacterAdded:Wait()`
+    - _Langkah konkret_: Script print nama pemain saat join
+24. `[[24. Touched Event untuk Checkpoint]]`
+    
+    - Mendeteksi pemain menyentuh checkpoint tertentu
+    - **Cheatsheet**: `checkpoint.Touched:Connect(function(hit) local player = game.Players:GetPlayerFromCharacter(hit.Parent) end)`
+    - **Error umum**: Event terpicu oleh bukan karakter (misal bola) → solusi: validasi `hit.Parent:FindFirstChild("Humanoid")`
+    - _Langkah konkret_: Buat 5 checkpoint yang menyimpan stage terakhir pemain
+25. `[[25. SpawnLocation & Respawn System]]`
+    
+    - Mengatur titik respawn dinamis sesuai progress
+    - **Cheatsheet**: Insert → SpawnLocation; `player:LoadCharacter()` untuk respawn manual
+    - **Error umum**: Pemain selalu respawn di titik awal → solusi: ubah posisi spawn via script sesuai checkpoint tersimpan
+    - _Langkah konkret_: Pemain yang mati akan respawn di checkpoint terakhir, bukan dari awal
 
-### Fase 5 — Networking & Arsitektur Client-Server
-- [ ] Modul 15: Model Client-Server (109-113)
-- [ ] Modul 16: Remote Communication (114-119)
-- [ ] Modul 17: Data Persistence (120-129)
+### B. Leaderboard & Data
 
-### Fase 6 — User Interface (GUI)
-- [ ] Modul 18: Dasar-Dasar GUI (130-137)
-- [ ] Modul 19: Layout & Responsivitas (138-145)
-- [ ] Modul 20: GUI Scripting & Interaktivitas (146-152)
+26. `[[26. Leaderstats — Membuat Leaderboard Sederhana]]`
+    
+    - Menampilkan data pemain (stage, coin) di leaderboard bawaan Roblox
+    - **Cheatsheet**: Folder bernama `"leaderstats"` di dalam Player, isi IntValue/StringValue
+    - **Error umum**: Leaderboard tidak muncul → solusi: pastikan nama folder persis `"leaderstats"`
+    - _Langkah konkret_: Tambahkan value "Stage" dan "Coins" ke leaderstats tiap pemain
+27. `[[27. DataStoreService — Menyimpan Data Pemain]]`
+    
+    - Menyimpan progress pemain agar tidak hilang saat keluar game
+    - **Cheatsheet**: `DataStoreService:GetDataStore("PlayerData")`, `:SetAsync()`, `:GetAsync()`
+    - **Error umum**: Data tidak tersimpan di Studio → solusi: aktifkan "Enable Studio Access to API Services" di Game Settings
+    - _Langkah konkret_: Simpan stage & coin pemain saat `PlayerRemoving`
+28. `[[28. Pcall & Error Handling pada DataStore]]`
+    
+    - Menangani kegagalan request DataStore dengan aman
+    - **Cheatsheet**: `local success, err = pcall(function() ... end)`
+    - **Error umum**: Game crash saat DataStore API down → solusi: selalu bungkus panggilan DataStore dengan `pcall`
+    - _Langkah konkret_: Bungkus semua kode SetAsync/GetAsync dengan pcall + retry sederhana
 
-### Fase 7 — Sistem Game Lanjutan
-- [ ] Modul 21: Input & Controls (153-159)
-- [ ] Modul 22: Kamera (160-166)
-- [ ] Modul 23: CFrame & Matematika 3D (167-174)
-- [ ] Modul 24: Tweening & Efek Visual (175-182)
-- [ ] Modul 25: Pathfinding & AI (183-190)
+### C. Sistem Game Dasar
 
-### Fase 8 — Design Patterns & Arsitektur Kode
-- [ ] Modul 26: Modular Programming (191-198)
-- [ ] Modul 27: Object-Oriented Programming (199-206)
-- [ ] Modul 28: Typed Luau & Code Quality (207-213)
+29. `[[29. Debounce — Mencegah Event Terpicu Berkali-kali]]`
+    
+    - Teknik membatasi frekuensi eksekusi event
+    - **Cheatsheet**: pola `if debounce then return end debounce = true ... task.wait(1) debounce = false`
+    - **Error umum**: Coin bertambah berkali-kali dalam sekali sentuh → solusi: terapkan debounce per objek
+    - _Langkah konkret_: Terapkan debounce pada checkpoint agar tidak trigger berulang
+30. `[[30. Membuat Sistem Checkpoint Stage Lengkap]]`
+    
+    - Menggabungkan semua konsep di atas jadi satu sistem utuh
+    - **Cheatsheet**: Checkpoint → cek stage tersimpan → update leaderstats → simpan ke DataStore
+    - **Error umum**: Stage pemain reset ke 1 setelah rejoin → solusi: pastikan GetAsync dipanggil saat `PlayerAdded`
+    - _Langkah konkret_: Uji end-to-end: main → sentuh checkpoint → keluar game → masuk lagi → stage tetap tersimpan
 
-### Fase 9 — Fitur Multiplayer & Sosial
-- [ ] Modul 29: Multiplayer Systems (214-222)
-- [ ] Modul 30: Chat & Komunikasi Sosial (223-228)
+---
 
-### Fase 10 — Monetisasi & Ekonomi Game
-- [ ] Modul 31: Monetisasi (229-235)
-- [ ] Modul 32: Ekonomi & Inventory In-Game (236-241)
+### 🏗 Checkpoint Level 4
 
-### Fase 11 — Genre-Specific Systems
-- [ ] Modul 33: Obby / Platformer (242-246)
-- [ ] Modul 34: Tycoon (247-251)
-- [ ] Modul 35: Combat / RPG (252-259)
-- [ ] Modul 36: Simulator (260-264)
-- [ ] Modul 37: Horror (265-269)
+✅ Checklist sebelum lanjut ke Level 5:
 
-### Fase 12 — Optimisasi & Performa
-- [ ] Modul 38: Profiling & Debugging (270-275)
-- [ ] Modul 39: Optimisasi Performa (276-286)
+text
 
-### Fase 13 — Keamanan & Anti-Exploit
-- [ ] Modul 40: Security Best Practices (287-294)
+```
+PEMAHAMAN:
+├── Bisa jelaskan alur data: Touched → leaderstats → DataStore
+└── Bisa jelaskan kenapa DataStore butuh pcall
 
-### Fase 14 — Kolaborasi & Workflow Profesional
-- [ ] Modul 41: Collaborative Development (295-301)
-- [ ] Modul 42: Plugin Development (302-307)
-- [ ] Modul 43: Testing & Quality Assurance (308-313)
+PRAKTIK:
+├── Leaderboard menampilkan Stage & Coins secara real-time
+├── Progress pemain tersimpan dan ter-load ulang saat rejoin
+└── Checkpoint tidak ter-trigger berulang (debounce bekerja)
 
-### Fase 15 — Publishing & Growth
-- [ ] Modul 44: Persiapan Rilis (314-319)
-- [ ] Modul 45: Analytics & Growth (320-327)
+TROUBLESHOOTING:
+├── Bisa mengatasi "Enable Studio Access to API Services" belum aktif
+└── Bisa mengatasi leaderstats yang tidak muncul di Player
+```
+
+---
+
+## 🟢 LEVEL 5: UI & Monetisasi (Minggu 11-13)
+
+> **Tema**: _Menambahkan antarmuka & cara game menghasilkan pendapatan_  
+> **Benang Merah**: Data server → ditampilkan di GUI client → pemain beli item → transaksi tervalidasi di server  
+> **Output**: Shop GUI fungsional + Game Pass + Developer Product terintegrasi  
+> **Praktik Nyata**: Membangun shop sederhana tempat pemain membeli skin/boost dengan coin  
+> **Perintah Kunci**: `RemoteEvent`, `RemoteFunction`, `MarketplaceService`
+
+---
+
+### A. UI Dasar
+
+> 💡 **Mengapa dimulai di sini?** Sistem backend sudah solid; sekarang pemain butuh cara visual untuk berinteraksi dengannya.
+
+31. `[[31. ScreenGui, Frame, TextLabel, TextButton]]`
+    
+    - Elemen dasar antarmuka Roblox
+    - **Cheatsheet**: Insert ScreenGui di StarterGui → tambah Frame → TextButton
+    - **Error umum**: GUI hanya tampil di Studio, hilang saat Play nyata → solusi: pastikan diletakkan di StarterGui, bukan langsung di PlayerGui
+    - _Langkah konkret_: Buat panel GUI menampilkan jumlah Coin pemain
+32. `[[32. UI Layout (UIListLayout, UIGridLayout) & Responsive (Scale vs Offset)]]`
+    
+    - Mengatur tata letak otomatis & responsif di berbagai ukuran layar
+    - **Cheatsheet**: Gunakan `Scale` untuk ukuran relatif, hindari `Offset` murni agar responsif
+    - **Error umum**: GUI berantakan di layar mobile → solusi: gunakan UIListLayout + Scale, uji dengan Device Emulator
+    - _Langkah konkret_: Susun daftar item shop dengan UIListLayout
+
+### B. Komunikasi Client-Server
+
+33. `[[33. RemoteEvent — Client ke Server]]`
+    
+    - Mengirim permintaan dari client (klik tombol) ke server (proses transaksi)
+    - **Cheatsheet**: `RemoteEvent:FireServer(args)` di client, `:OnServerEvent:Connect()` di server
+    - **Error umum**: Memvalidasi harga/logika di client (bisa di-exploit) → solusi: validasi selalu di server
+    - _Langkah konkret_: Tombol "Beli" di GUI memicu RemoteEvent ke server
+34. `[[34. RemoteFunction — Request Data dari Server]]`
+    
+    - Meminta data dan menunggu balasan (misal: cek saldo coin)
+    - **Cheatsheet**: `RemoteFunction:InvokeServer()`, server `.OnServerInvoke = function() return data end`
+    - **Error umum**: RemoteFunction membuat game "freeze" jika server lambat merespons → solusi: gunakan untuk request ringan saja, hindari loop berat
+    - _Langkah konkret_: GUI menampilkan saldo coin terkini via RemoteFunction
+35. `[[35. Membuat Shop GUI Sederhana (Beli Item dengan Coin)]]`
+    
+    - Menggabungkan UI + RemoteEvent + validasi server
+    - **Cheatsheet**: Client kirim itemId → server cek saldo → kurangi coin → berikan item
+    - **Error umum**: Pemain bisa beli item dua kali dengan spam klik → solusi: debounce + validasi ulang saldo di server
+    - _Langkah konkret_: Uji beli 1 item: saldo berkurang, item masuk ke inventory/karakter
+
+### C. Monetisasi
+
+36. `[[36. Game Pass — Akses Fitur Premium]]`
+    
+    - Item sekali beli permanen (misal: akses area VIP)
+    - **Cheatsheet**: Buat Game Pass di Creator Dashboard, cek kepemilikan dengan `MarketplaceService:UserOwnsGamePassAsync()`
+    - **Error umum**: Cek kepemilikan dilakukan di client → bisa dimanipulasi → solusi: selalu cek di server
+    - _Langkah konkret_: Buat 1 Game Pass "Double Jump" dan validasi di server
+37. `[[37. Developer Product — Pembelian Berulang (Coin Pack)]]`
+    
+    - Item yang bisa dibeli berkali-kali (misal: paket coin)
+    - **Cheatsheet**: Buat Developer Product → `MarketplaceService:PromptProductPurchase()`
+    - **Error umum**: Pemain membeli tapi item tidak diberikan (karena server restart) → solusi: gunakan `ProcessReceipt` dengan penyimpanan status transaksi
+    - _Langkah konkret_: Buat Developer Product "100 Coin" dan uji pembeliannya
+38. `[[38. MarketplaceService — Memproses Pembelian]]`
+    
+    - Menangani callback `ProcessReceipt` dengan benar agar transaksi aman
+    - **Cheatsheet**: `MarketplaceService.ProcessReceipt = function(receiptInfo) ... return Enum.ProductPurchaseDecision.PurchaseGranted end`
+    - **Error umum**: Lupa return `PurchaseGranted` → Roblox akan retry terus-menerus → solusi: selalu return status yang sesuai
+    - _Langkah konkret_: Tes pembelian Developer Product di mode Play (Test Mode) dan verifikasi coin bertambah
+
+---
+
+### 🏗 Checkpoint Level 5
+
+✅ Checklist sebelum lanjut ke Level 6:
+
+text
+
+```
+PEMAHAMAN:
+├── Bisa jelaskan kenapa validasi transaksi harus di server
+└── Bisa jelaskan beda Game Pass vs Developer Product
+
+PRAKTIK:
+├── Shop GUI berfungsi end-to-end (beli → saldo berubah → item diberikan)
+├── Minimal 1 Game Pass dan 1 Developer Product berjalan
+└── RemoteEvent/RemoteFunction tidak error saat dipakai bersamaan banyak pemain
+
+TROUBLESHOOTING:
+├── Bisa mengatasi ProcessReceipt yang tidak mengembalikan status
+└── Bisa mengatasi exploit sederhana (klik beli berkali-kali/spam)
+```
+
+---
+
+## 🟢 LEVEL 6: Optimasi, Publish & Analytics (Minggu 14-15)
+
+> **Tema**: _Menyiapkan game untuk dimainkan publik secara stabil_  
+> **Benang Merah**: Game yang berfungsi di Studio → dioptimasi → dipublikasikan → dipantau → terus diperbarui  
+> **Output**: Game live di Roblox, bisa dimainkan publik, dengan monitoring dasar  
+> **Praktik Nyata**: Publish Tower Obby dan memantau performanya  
+> **Perintah Kunci**: `Publish to Roblox`, `Game Settings`, `MicroProfiler`
+
+---
+
+### A. Optimasi
+
+> 💡 **Mengapa dimulai di sini?** Sebelum dilempar ke publik, game harus stabil dan tidak lag di berbagai perangkat.
+
+39. `[[39. Optimasi Part Count & Streaming]]`
+    
+    - Mengurangi beban render dengan membatasi jumlah part & mengaktifkan StreamingEnabled
+    - **Cheatsheet**: Game Settings → World → aktifkan `StreamingEnabled` untuk map besar
+    - **Error umum**: Part jauh tidak muncul saat StreamingEnabled aktif → solusi: atur `StreamingMinRadius`/`StreamingTargetRadius` sesuai kebutuhan
+    - _Langkah konkret_: Gabungkan part dekoratif yang tidak perlu collision menjadi Union/Mesh untuk kurangi jumlah part
+40. `[[40. Script Performance (task.wait, Event-driven vs Loop)]]`
+    
+    - Menghindari loop yang membebani server
+    - **Cheatsheet**: Gunakan event (`Touched`, `Changed`) dibanding `while true do task.wait() end` jika memungkinkan
+    - **Error umum**: Server lag karena banyak loop tak perlu → solusi: ganti polling loop dengan event-driven, cek dengan MicroProfiler (`Ctrl+Shift+F6`)
+    - _Langkah konkret_: Audit semua script, ganti loop berat jadi event-driven bila ada
+
+### B. Publish & Konfigurasi
+
+41. `[[41. Publish ke Roblox — Game Settings, Thumbnail, Icon]]`
+    
+    - Mempublikasikan game agar bisa diakses publik
+    - **Cheatsheet**: File → Publish to Roblox; atur nama, deskripsi, thumbnail, genre di Game Settings
+    - **Error umum**: Game tetap "Private" setelah publish → solusi: ubah Access Permission jadi "Public" di Creator Dashboard
+    - _Langkah konkret_: Publish Tower Obby, isi thumbnail & deskripsi, set akses Public
+42. `[[42. Access & Permission (Team Create, Collaborators)]]`
+    
+    - Mengatur siapa yang bisa mengedit game bersama (kolaborasi tim)
+    - **Cheatsheet**: File → Collaborate / Team Create untuk edit bersama real-time
+    - **Error umum**: Perubahan hilang karena dua orang edit bersamaan tanpa Team Create → solusi: selalu pakai Team Create untuk kerja tim
+    - _Langkah konkret_: Undang 1 kolaborator (atau akun kedua) untuk mencoba Team Create
+
+### C. Monitoring & Update
+
+43. `[[43. Roblox Analytics Dashboard Dasar]]`
+    
+    - Memantau jumlah pemain, retensi, dan pendapatan dari dashboard Creator
+    - **Cheatsheet**: create.roblox.com → pilih Experience → tab Analytics
+    - **Error umum**: Data analytics tidak muncul langsung → solusi: tunggu beberapa jam, data terupdate berkala
+    - _Langkah konkret_: Cek metrik dasar: Visits, Active Players, Average Session Time
+44. `[[44. Update Game (Publish Ulang, Versioning Sederhana)]]`
+    
+    - Mempublikasikan perubahan tanpa mengganggu pemain aktif
+    - **Cheatsheet**: Publish ulang otomatis mengganti versi live; pakai nama file lokal berversi sebagai backup manual
+    - **Error umum**: Fitur baru bug dan merusak game live → solusi: uji dulu di tempat terpisah (Experience uji coba) sebelum publish ke game utama
+    - _Langkah konkret_: Tambahkan 1 stage baru, uji di Studio, lalu publish update
+45. `[[45. Troubleshooting Umum Game Live (Lag, Error Player Report)]]`
+    
+    - Menangani masalah yang hanya muncul saat game sudah live
+    - **Cheatsheet**: Developer Console (`Shift+F9`) saat live untuk cek error real-time
+    - **Error umum**: Error DataStore muncul hanya di live server (tidak di Studio) → solusi: tambahkan logging (print ke Output/DataStore log) untuk investigasi
+    - _Langkah konkret_: Simulasikan error (misal matikan internet sesaat) dan cek bagaimana game menangani kegagalan
+
+---
+
+### 🏗 Checkpoint Level 6
+
+✅ Checklist akhir (Skenario Tuntas):
+
+text
+
+```
+PEMAHAMAN:
+├── Bisa jelaskan pentingnya optimasi sebelum publish
+└── Bisa jelaskan alur publish-update yang aman
+
+PRAKTIK:
+├── Game Tower Obby berhasil dipublikasikan dan bisa diakses publik
+├── Minimal 1 update berhasil dipublikasikan ulang tanpa merusak game
+└── Analytics dashboard bisa dibaca dan dipahami
+
+TROUBLESHOOTING:
+├── Bisa mengatasi game yang lag akibat part/script berlebihan
+└── Bisa mengatasi error yang hanya muncul di server live (bukan Studio)
+```
+
+---
+
+## ✅ Ringkasan Skenario Akhir
+
+Setelah 6 level, kamu telah membangun **Tower Obby** secara utuh:
+
+text
+
+```
+Part kosong (Level 1)
+   → Map obby lengkap dengan terrain & lighting (Level 2)
+   → Obstacle hidup dengan Luau script (Level 3)
+   → Sistem checkpoint, leaderboard, DataStore (Level 4)
+   → Shop GUI & monetisasi (Game Pass/Dev Product) (Level 5)
+   → Game live, dioptimasi, dipantau, dan ter-update (Level 6)
+```
+
+Hasil akhir: **game obby fungsional di Roblox**, bisa dimainkan multiplayer, punya progres tersimpan, dan punya mekanisme monetisasi dasar — siap dikembangkan lebih lanjut (lebih banyak stage, sistem baru, atau genre lain).
+
+[Format Roadmap Tool & Teknologi.pdfPDF](https://messages-prod.27c852f3500f38c1e7786e2c9ff9e48f.r2.cloudflarestorage.com/019b2248-2ae6-7b1e-b795-0525a153f6b6/1792827980130-Format%20Roadmap%20Tool%20%26%20Teknologi.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=b33de61d4f22a31b59b25364ab5037c5%2F20261024%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261024T074622Z&X-Amz-Expires=3600&X-Amz-Signature=f2f32e51728166d9cc54a8ca68c6dc438da077528767b77268977f56badd31d8&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject)
+
+buatkan aku roadmap untuk belajar roblox studio, buatkan sesuai format roadmap di atas

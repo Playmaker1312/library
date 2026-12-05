@@ -12,8 +12,10 @@ Folder ini berisi **ketentuan yang dibaca AI** sebelum membuat roadmap, materi, 
 | 4 | `Format Roadmap Non-Programming.md` | Menyusun **roadmap bidang di luar pemrograman** (Bahasa, Filsafat, Psikologi, Sejarah, Matematika, Seni). Memuat pilar inti bidang + artefak belajar. |
 | 5 | `Format Penjelasan Materi.md` | Menulis **satu file materi konsep pemrograman** (isi poin roadmap) untuk folder `.../Fundamental/<Teknologi>/...`. |
 | 6 | `Format Penjelasan Materi Non-Programming.md` | Menulis **satu file materi bidang non-pemrograman** (isi poin roadmap). Memuat latar/konteks, istilah kunci, sumber, & bedah contoh. |
-| 7 | `Format Pembuatan Project.md` | Menyusun **roadmap project** (rencana membangun aplikasi nyata). |
+| 7 | `Format Pembuatan Project.md` | Menyusun **roadmap project** (rencana membangun aplikasi nyata, versi berjenjang level). |
 | 8 | `Format Penjelasan Materi Project.md` | Menulis **satu file materi project** (langkah membangun fitur) untuk folder `.../Project/...`. |
+| 9 | `Format Roadmap Pembuatan Project.md` | Menyusun **roadmap alur pembuatan project** — tahapan/features yang dibangun (login, dashboard, dst), bukan materi belajar. |
+| 10 | `Format Penjelasan Roadmap Project.md` | Menulis **satu file materi tahap** untuk folder `.../Project/Pembuatan <Nama>/Tahap N - .../`, lengkap dengan **source code utuh** + **tracing end-to-end**. |
 
 ## Memilih Format Roadmap
 
@@ -25,13 +27,22 @@ Topik yang mau dipelajari?
 └── Bidang non-IT (Bahasa Inggris, Filsafat, Psikologi, Sejarah, Seni, ...) → Format Roadmap Non-Programming.md
 ```
 
+## Memilih Format Roadmap Project
+
+```
+Mau membangun aplikasi nyata?
+├── Mau versi "peta materi → implementasi" (7 level)  → Format Pembuatan Project.md
+└── Mau versi "peta fitur → fitur" (tahapan: login, dashboard, dst) → Format Roadmap Pembuatan Project.md
+```
+
 ## Memilih Format Penjelasan Materi
 
 ```
 Materi apa yang mau ditulis?
 ├── Materi konsep pemrograman  → Format Penjelasan Materi.md
 ├── Materi bidang non-IT       → Format Penjelasan Materi Non-Programming.md
-└── Materi langkah project     → Format Penjelasan Materi Project.md
+├── Materi langkah project versi level  → Format Penjelasan Materi Project.md
+└── Materi tahap features (source code utuh + tracing) → Format Penjelasan Roadmap Project.md
 ```
 
 ## Alur Pemakaian
@@ -64,6 +75,19 @@ Materi apa yang mau ditulis?
         │  menghasilkan
         ▼
    Belajar/IT/Pemrograman/Project/Project <X>/<N. Judul>.md
+
+— atau, untuk membangun aplikasi nyata berbasis fitur —
+
+3'. Format Roadmap Pembuatan Project
+         │  menghasilkan
+         ▼
+   Roadmap/Proyek/Roadmap Pembuatan <Nama Aplikasi>.md
+         │  tiap tahap dijelaskan lewat
+         ▼
+4'. Format Penjelasan Roadmap Project
+         │  menghasilkan
+         ▼
+   Belajar/IT/Pemrograman/Project/Pembuatan <Nama>/Tahap N - .../<N. Judul>.md
 ```
 
 ## Prinsip yang Dipegang Semua Format
@@ -78,6 +102,7 @@ Materi apa yang mau ditulis?
 ## File Terkait di Luar Folder Ini
 
 - `Roadmap/Materi Wajib.md` — daftar 21 fundamental + materi full-stack pendukung.
-- `Roadmap/Proyek/Roadmap Project <X>.md` — contoh roadmap project.
+- `Roadmap/Proyek/Roadmap Project <X>.md` — contoh roadmap project versi level.
+- `Roadmap/Proyek/Roadmap Pembuatan <Nama Aplikasi>.md` — contoh roadmap alur pembuatan project (tahapan fitur).
 - `Roadmap/Backend/Roadmap PHP.md` — contoh roadmap bahasa yang sudah mengikuti format.
 - `Roadmap/Bahasa/Roadmap Bahasa Inggris.md` — contoh roadmap bidang non-programming.
